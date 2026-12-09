@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120313-28BF-BucicEtAlDirectedRainbowPathDegreeFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every nonempty finite simple loopless digraph with in-degree and out-degree five at each vertex, properly edge-coloured with five colours, contain a directed rainbow path of length four?",
+          "title": "Bucić et al.’s directed rainbow path problem at degree five",
+          "value": "The degree-five case asks for the exact four-arc bound over all admissible digraphs, uniformly in their order. By the Cayley digraph correspondence in §1.1, it also gives a rearrangement with pairwise distinct nonempty partial products for every five-element set of nonidentity elements of a finite group."
+        },
+        "zh": {
+          "statement": "设一个非空、有限且无自环的简单有向图，每个顶点的入度和出度均为五，且其弧用五种颜色恰当染色。这个图是否必含一条长度为四的有向彩虹路径？",
+          "title": "Bucić 等人的有向彩虹路径问题（度数五）",
+          "value": "度数五的情形要求在任意满足条件的有向图中达到四条弧的路径长度，图的顶点数没有上限。由 §1.1 的凯莱有向图对应关系，这也意味着有限群中任何由五个非单位元组成的集合都可以重排，使所有非空前缀积两两不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matija Bucić",
+          "Bryan Frederickson",
+          "Alp Müyesser",
+          "Alexey Pokrovskiy",
+          "Liana Yepremyan"
+        ],
+        "locator": "Kuang and Wang, arXiv:2612.02209v1, §1.1, printed p. 2, Problem 1.3, specialised to $d=5$.",
+        "path": "README.md",
+        "prior_credit": "Bucić, Frederickson, Müyesser, Pokrovskiy and Yepremyan posed the general directed question. Kuang and Wang restate it and prove the bound for canonically coloured Cayley digraphs over finite groups for sufficiently large degree in Theorem 1.4 and Corollary 1.5.",
+        "revision": "9b3cd398c0f93fbf0eaf5f99c304f38b57afd91a",
+        "sha256": "12b53cd84920e00b0407bee87baa1e97db5b597c898a8105b2b0c19e3123a344"
+      },
+      "state": "preparing",
+      "target_digest": "fce0ad304f2ee66a44feea5cb249bd1bfec594b49d38304243c65a318158543e"
+    }
+  }
 }
