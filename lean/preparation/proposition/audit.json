@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree one gives a single vertex and zero arcs. Positivity excludes a negative requested length in the paper.",
+      "clause": "universal-degree-and-host",
+      "conclusion": "For each admissible choice the proposition asks for the existence of the specified directed rainbow path in that host.",
+      "definitions": "Finite and nonempty vertex types express the finite host with a vertex available for a path.",
+      "dependencies": "The target uses Mathlib digraph adjacency, finite cardinalities, finite index types and injective functions.",
+      "hypotheses": "The manuscript states the natural positive-degree and nonempty finite host conventions of the extremal problem explicitly.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "The binder ranges over every natural degree satisfying positivity and every qualifying finite nonempty digraph and colouring.",
+      "scope_and_credit": "The unrestricted degree and general host come from the original Problem 1.6 posed by Bucić and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite arcs are allowed and may both occur, including at the minimum positive degree.",
+      "clause": "loopless-ordered-arcs",
+      "conclusion": "Each witness arc has an ordered pair of actual host vertices as its endpoints.",
+      "definitions": "DirectedRainbowPath.Arcs is the set of adjacent ordered pairs. A pair and its reverse are independently admissible.",
+      "dependencies": "The arc carrier is the Lean subtype of ordered pairs satisfying Mathlib digraph adjacency.",
+      "hypotheses": "Looplessness is the separate hypothesis that each vertex fails to be adjacent to itself. The relation gives at most one arc per ordered pair.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "The adjacency and looplessness conventions apply to every vertex and every ordered pair of vertices of the chosen host.",
+      "scope_and_credit": "These are the digraph conventions explicitly given in Section 2 by the original proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The incoming and outgoing arcs at any vertex each use the entire palette by finite cardinality and injectivity.",
+      "clause": "palette-and-arc-colouring",
+      "conclusion": "The colours of the witness arcs are distinct in the same palette used to colour the host.",
+      "definitions": "A colouring assigns an element of the palette type to each adjacent ordered pair of vertices.",
+      "dependencies": "The palette count is expressed by Fintype.card, and the same arc colouring is used in the conclusion.",
+      "hypotheses": "The finite palette has cardinality equal to the regular degree. The two local injectivity hypotheses implement proper colouring.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "The proposition applies to each finite palette of the required size and each arc colouring satisfying the local injectivity hypotheses.",
+      "scope_and_credit": "The source specifies a palette of size equal to the degree and defines proper directed colouring on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With degree one the incoming set is a singleton and has the single palette colour.",
+      "clause": "incoming-degree-and-colours",
+      "conclusion": "The incoming degree and colouring are premises for existence of a directed rainbow path of the required length.",
+      "definitions": "The subtype of predecessors at a fixed terminal vertex is in bijection with its incoming arcs by adjacency of ordered pairs.",
+      "dependencies": "The target uses Mathlib digraph adjacency, finite cardinalities, finite index types and injective functions.",
+      "hypotheses": "There are exactly as many predecessors as the degree parameter and the colour map on their incoming arcs is injective.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "For every terminal vertex, the hypotheses count all its predecessors and compare the colours of all its incoming arcs.",
+      "scope_and_credit": "The original Problem 1.6 specifies exact in-degree and the paper defines proper colouring at common endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With degree one the outgoing set is a singleton and has the single palette colour.",
+      "clause": "outgoing-degree-and-colours",
+      "conclusion": "The outgoing degree and colouring are premises for existence of a directed rainbow path of the required length.",
+      "definitions": "The subtype of successors at a fixed initial vertex is in bijection with its outgoing arcs by adjacency of ordered pairs.",
+      "dependencies": "The target uses Mathlib digraph adjacency, finite cardinalities, finite index types and injective functions.",
+      "hypotheses": "There are exactly as many successors as the degree parameter and the colour map on their outgoing arcs is injective.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "For every initial vertex, the hypotheses count all its successors and compare the colours of all its outgoing arcs.",
+      "scope_and_credit": "The original Problem 1.6 specifies exact out-degree and the paper defines proper colouring at common start vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the vertex list has one position, the arc list has no positions and arc colour injectivity is vacuous.",
+      "clause": "directed-rainbow-path",
+      "conclusion": "There are exactly one fewer arcs than the degree and exactly as many distinct vertices as the degree.",
+      "definitions": "Vertex injectivity gives a simple path. Consecutive ordered indices require each arc to go forwards and colour injectivity makes the path rainbow.",
+      "dependencies": "Finite successor indices pick successive vertices, and the arc subtype guarantees adjacency before colour injectivity is checked.",
+      "hypotheses": "The conclusion is under the positive degree, palette, looplessness, and two degree and properness conditions of the question.",
+      "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+      "quantifiers": "For each admissible host and colouring there exist an ordered list of vertices and the full list of its successive directed arcs.",
+      "scope_and_credit": "The precise path conclusion comes from Problem 1.6 and the paper’s length convention. The degree-five result covers one value of the degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "416d4533557f82c248ef1eafb9de1c35f97aca209a341ccd2fcd36e9a64f2504",
+  "repository": "lean4human/L4H-20261209-120313-28BF-BucicEtAlDirectedRainbowPathDegreeFive",
+  "reviewer_operation": "site-review-rS2lyDh9y2KTvj_okhnLHXiDuUMNLCS5VOlKjEiKDOc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "We checked the complete original Problem 1.6, its surrounding text, and the paper’s conventions for proper colouring, rainbow subgraphs, directed path length and digraphs. The frozen text and Lean quantify over positive degree and the full admissible host class. The two exact star counts and local colour conditions are present. The witnesses give the ordered distinct vertices, consecutive arcs and distinct arc colours required by the question.",
+  "source_digest": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e",
+  "target_id": "proposition"
+}

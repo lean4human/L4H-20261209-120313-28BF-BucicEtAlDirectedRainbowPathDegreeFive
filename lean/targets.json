@@ -24,6 +24,30 @@
           "value": "若原问成立，题设中每个恰当染色的正则有向图都含有一条比正则度数少一条弧的彩虹路径。应用于典范染色的凯莱有向图，则有限群中由非单位元组成的集合可排列成非空前缀积两两不同的序列。"
         }
       },
+      "review": {
+        "boundary_cases": "With degree one, a single vertex gives the required zero-edge path. Looplessness and degree constrain the host to have more vertices than the degree.",
+        "correspondence": {
+          "conclusion": "The witness consists of distinct vertices in path order and consecutive directed arcs with pairwise distinct colours.",
+          "correspondence": "A path in the paper gives the ordered vertex and arc witnesses, and those witnesses give a directed rainbow path in the paper’s sense.",
+          "definitions": "Ordered loopless adjacency models the conventions in Section Two. Properness uses separate injectivity on incoming and outgoing arcs, and path length counts arcs.",
+          "hypotheses": "The target ranges over finite nonempty hosts, positive degree, exactly that many colours, and the specified local degree and properness conditions at every vertex.",
+          "reviewer": "site-review-rS2lyDh9y2KTvj_okhnLHXiDuUMNLCS5VOlKjEiKDOc",
+          "scope": "The full positive-degree question belongs to Bucić and coauthors. The reference to Kuang and Wang records the restatement. The degree-five theorem covers one case.",
+          "source_statement": "Problem 1.6 on printed page four asks whether each properly coloured regular digraph has a directed rainbow path with one fewer edge than the degree."
+        },
+        "dependencies": "The target uses Mathlib digraph adjacency, finite cardinalities, finite index types and injective functions.",
+        "domains": "The Lean target uses finite nonempty vertex types, a finite palette type and a positive natural degree. It imposes no density or group structure.",
+        "evidence": {
+          "audit_sha256": "e6045354d7861f308a6ee924a5914a21bef2c15c9d655e5fb6773c1dbf895d32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "416d4533557f82c248ef1eafb9de1c35f97aca209a341ccd2fcd36e9a64f2504"
+        },
+        "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+        "preparer": "site-publication-250fdd3d74c4e3a27e7a57fcd1541de23fd202b7",
+        "reviewer": "site-review-rS2lyDh9y2KTvj_okhnLHXiDuUMNLCS5VOlKjEiKDOc",
+        "source_sha256": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e",
+        "target_digest": "c3b2e2c4cfd9d8c6c1e5dede4a8a6e46ef71654e6bdaf258a098159d51058638"
+      },
       "source": {
         "authors": [
           "Matija Bucić",
@@ -38,7 +62,7 @@
         "revision": "250fdd3d74c4e3a27e7a57fcd1541de23fd202b7",
         "sha256": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3b2e2c4cfd9d8c6c1e5dede4a8a6e46ef71654e6bdaf258a098159d51058638"
     }
   }
