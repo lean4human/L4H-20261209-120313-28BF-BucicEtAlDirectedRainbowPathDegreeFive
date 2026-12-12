@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $G$ be a nonempty finite $d$-regular digraph properly edge-coloured with $d$ colours. Must $G$ contain a directed rainbow path with $d-1$ edges?",
+      "id": "universal-degree-and-host",
+      "lean_fragment": "∀ (d : ℕ) (V : Type u) (C : Type v) [Finite V] [Nonempty V] [Fintype C]\n    (G : Digraph V) (_ : ∀ x, ¬ G.Adj x x) (colour : DirectedRainbowPath.Arcs G → C),\n    0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digraph is loopless, with at most one arc for each ordered pair of distinct vertices. Opposite arcs may coexist.",
+      "id": "loopless-ordered-arcs",
+      "lean_fragment": "(G : Digraph V) (_ : ∀ x, ¬ G.Adj x x) (colour : DirectedRainbowPath.Arcs G → C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $d$ 为正整数，$G$ 为非空有限的 $d$-正则有向图，其弧用 $d$ 种颜色恰当染色。$G$ 是否必含一条有 $d-1$ 条弧的有向彩虹路径？",
+      "id": "palette-and-arc-colouring",
+      "lean_fragment": "(colour : DirectedRainbowPath.Arcs G → C),\n    0 < d →\n    Fintype.card C = d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex has exactly $d$ incoming arcs and $d$ outgoing arcs. The arc colours are pairwise distinct among the arcs entering each vertex and among the arcs leaving each vertex.",
+      "id": "incoming-degree-and-colours",
+      "lean_fragment": "(∀ y : V,\n      Function.Injective (fun x : {x // G.Adj x y} => colour ⟨(x.val, y), x.property⟩) ∧\n      Nat.card {x // G.Adj x y} = d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个顶点恰有 $d$ 条入弧和 $d$ 条出弧。在同一顶点，入弧颜色两两不同，出弧颜色也两两不同。",
+      "id": "outgoing-degree-and-colours",
+      "lean_fragment": "(∀ x : V,\n      Function.Injective (fun y : {y // G.Adj x y} => colour ⟨(x, y.val), y.property⟩) ∧\n      Nat.card {y // G.Adj x y} = d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一条有 $d-1$ 条弧的有向彩虹路径依次经过 $d$ 个互异顶点，连接相邻顶点的弧沿路径方向，且这些弧的颜色两两不同。",
+      "id": "directed-rainbow-path",
+      "lean_fragment": "∃ p : Fin ((d - 1) + 1) → V, Function.Injective p ∧\n      ∃ edges : Fin (d - 1) → DirectedRainbowPath.Arcs G,\n        (∀ i, (edges i).val = (p i.castSucc, p i.succ)) ∧\n        Function.Injective (colour ∘ edges)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-250fdd3d74c4e3a27e7a57fcd1541de23fd202b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the original question uniformly in the positive regular degree. A witness lists distinct vertices and successive directed arcs with pairwise distinct colours.",
+      "credit": "Matija Bucić, Bryce Frederickson, Alp Müyesser, Alexey Pokrovskiy and Liana Yepremyan posed the question. Peiru Kuang and Yan Wang restated it. Trureturing provides a formal proof of the degree-five case.",
+      "motivation": "The directed rainbow path question links locally proper colouring to long paths in regular digraphs and to the rearrangement of subsets of finite groups.",
+      "statement": "Let $d$ be a positive integer and let $G$ be a nonempty finite $d$-regular digraph properly edge-coloured with $d$ colours. Must $G$ contain a directed rainbow path with $d-1$ edges?",
+      "title": "Bucić et al.’s directed rainbow path problem"
+    },
+    "zh": {
+      "contribution": "形式化目标对所有正整数度数陈述原问题。路径由依次排列的互异顶点及连接相邻顶点的有向弧组成，路径上的弧颜色两两不同。",
+      "credit": "Matija Bucić、Bryce Frederickson、Alp Müyesser、Alexey Pokrovskiy 和 Liana Yepremyan 提出原问题。Peiru Kuang 与 Yan Wang 重述该题。Trureturing 已形式化证明度数五的特例。",
+      "motivation": "有向彩虹路径问题把有向图的局部恰当染色与正则有向图中的长路径联系起来，也能应用于有限群子集的重排问题。",
+      "statement": "设 $d$ 为正整数，$G$ 为非空有限的 $d$-正则有向图，其弧用 $d$ 种颜色恰当染色。$G$ 是否必含一条有 $d-1$ 条弧的有向彩虹路径？",
+      "title": "Bucić 等人的有向彩虹路径问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120313-28BF-BucicEtAlDirectedRainbowPathDegreeFive",
+  "review_scope": {
+    "boundary_cases": "With degree one, a single vertex gives the required zero-edge path. Looplessness and degree constrain the host to have more vertices than the degree.",
+    "correspondence": {
+      "conclusion": "The witness consists of distinct vertices in path order and consecutive directed arcs with pairwise distinct colours.",
+      "correspondence": "A path in the paper gives the ordered vertex and arc witnesses, and those witnesses give a directed rainbow path in the paper’s sense.",
+      "definitions": "Ordered loopless adjacency models the conventions in Section Two. Properness uses separate injectivity on incoming and outgoing arcs, and path length counts arcs.",
+      "hypotheses": "The target ranges over finite nonempty hosts, positive degree, exactly that many colours, and the specified local degree and properness conditions at every vertex.",
+      "reviewer": "site-review-rS2lyDh9y2KTvj_okhnLHXiDuUMNLCS5VOlKjEiKDOc",
+      "scope": "The full positive-degree question belongs to Bucić and coauthors. The reference to Kuang and Wang records the restatement. The degree-five theorem covers one case.",
+      "source_statement": "Problem 1.6 on printed page four asks whether each properly coloured regular digraph has a directed rainbow path with one fewer edge than the degree."
+    },
+    "dependencies": "The target uses Mathlib digraph adjacency, finite cardinalities, finite index types and injective functions.",
+    "domains": "The Lean target uses finite nonempty vertex types, a finite palette type and a positive natural degree. It imposes no density or group structure.",
+    "nonvacuity": "For every positive degree, the complete loopless digraph on one more vertex admits the required colouring by nonzero cyclic differences.",
+    "preparer": "site-publication-250fdd3d74c4e3a27e7a57fcd1541de23fd202b7",
+    "reviewer": "site-review-rS2lyDh9y2KTvj_okhnLHXiDuUMNLCS5VOlKjEiKDOc",
+    "source_sha256": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e",
+    "target_digest": "c3b2e2c4cfd9d8c6c1e5dede4a8a6e46ef71654e6bdaf258a098159d51058638"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matija Bucić",
+      "Bryce Frederickson",
+      "Alp Müyesser",
+      "Alexey Pokrovskiy",
+      "Liana Yepremyan"
+    ],
+    "locator": "arXiv:2503.01825v2, §1, printed p. 4, Problem 1.6. See p. 1 for proper colouring and rainbow, p. 2 footnote 2 for length, and p. 5 §2 for the digraph convention.",
+    "path": "README.md",
+    "prior_credit": "Bucić and coauthors posed the general directed question. Kuang and Wang restate it. The degree-five theorem in Trureturing gives partial coverage of the general question.",
+    "revision": "250fdd3d74c4e3a27e7a57fcd1541de23fd202b7",
+    "sha256": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e"
+  },
+  "source_digest": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e",
+  "sources": {
+    "README.md": {
+      "sha256": "6b11f32c955334b0a219fb192bcb25c77e5fa395fc82f90d134430293d06a48e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nuniverse u v\n\n/-- The arcs of a digraph are its adjacent ordered pairs. -/\ndef DirectedRainbowPath.Arcs {V : Type u} (G : Digraph V) : Set (V × V) :=\n  {e | G.Adj e.1 e.2}\n\n/-- Bucić et al., Problem 1.6, arXiv:2503.01825v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (V : Type u) (C : Type v) [Finite V] [Nonempty V] [Fintype C]\n    (G : Digraph V) (_ : ∀ x, ¬ G.Adj x x) (colour : DirectedRainbowPath.Arcs G → C),\n    0 < d →\n    Fintype.card C = d →\n    (∀ y : V,\n      Function.Injective (fun x : {x // G.Adj x y} => colour ⟨(x.val, y), x.property⟩) ∧\n      Nat.card {x // G.Adj x y} = d) →\n    (∀ x : V,\n      Function.Injective (fun y : {y // G.Adj x y} => colour ⟨(x, y.val), y.property⟩) ∧\n      Nat.card {y // G.Adj x y} = d) →\n    ∃ p : Fin ((d - 1) + 1) → V, Function.Injective p ∧\n      ∃ edges : Fin (d - 1) → DirectedRainbowPath.Arcs G,\n        (∀ i, (edges i).val = (p i.castSucc, p i.succ)) ∧\n        Function.Injective (colour ∘ edges)\n",
+    "state": "preparing",
+    "target_digest": "c3b2e2c4cfd9d8c6c1e5dede4a8a6e46ef71654e6bdaf258a098159d51058638"
+  },
+  "target_id": "proposition"
+}
