@@ -15,13 +15,13 @@
       "reading": {
         "en": {
           "statement": "Does every nonempty finite simple loopless digraph with in-degree and out-degree five at each vertex, properly edge-coloured with five colours, contain a directed rainbow path of length four?",
-          "title": "Bucić et al.’s directed rainbow path problem at degree five",
-          "value": "The degree-five case asks for the exact four-arc bound over all admissible digraphs, uniformly in their order. By the Cayley digraph correspondence in §1.1, it also gives a rearrangement with pairwise distinct nonempty partial products for every five-element set of nonidentity elements of a finite group."
+          "title": "The degree-five case of Bucić et al.’s directed rainbow path problem",
+          "value": "The degree-five result guarantees a four-arc rainbow path in every digraph satisfying the hypotheses, with no upper bound on the finite number of vertices. In the canonically coloured Cayley digraph of a set of five nonidentity elements in a finite group, place the unused element before the four successive path colours. This gives an ordering with pairwise distinct nonempty partial products."
         },
         "zh": {
           "statement": "设一个非空、有限且无自环的简单有向图，每个顶点的入度和出度均为五，且其弧用五种颜色恰当染色。这个图是否必含一条长度为四的有向彩虹路径？",
-          "title": "Bucić 等人的有向彩虹路径问题（度数五）",
-          "value": "度数五的情形要求在任意满足条件的有向图中达到四条弧的路径长度，图的顶点数没有上限。由 §1.1 的凯莱有向图对应关系，这也意味着有限群中任何由五个非单位元组成的集合都可以重排，使所有非空前缀积两两不同。"
+          "title": "Bucić 等人的有向彩虹路径问题的度数五情形",
+          "value": "度数五的结果保证每个满足题设的有向图都含有一条由四条弧组成的彩虹路径，有限图的顶点数没有上限。取有限群中五个非单位元组成的集合，考虑它的典范染色凯莱有向图。将路径上未使用的群元置于首位，再依路径顺序排列其余四个群元，即得到非空前缀积两两不同的排列。"
         }
       },
       "source": {
@@ -32,11 +32,11 @@
           "Alexey Pokrovskiy",
           "Liana Yepremyan"
         ],
-        "locator": "Kuang and Wang, arXiv:2612.02209v1, §1.1, printed p. 2, Problem 1.3, specialised to $d=5$.",
+        "locator": "General directed rainbow path question by Bucić and coauthors. The Trureturing dossier locates the original at problem one point six and the directed graph conventions in section two of the second arXiv version. Kuang and Wang restate the general question in their first arXiv version, on printed page two, section one point one, problem one point three. This target takes the degree-five case.",
         "path": "README.md",
-        "prior_credit": "Bucić, Frederickson, Müyesser, Pokrovskiy and Yepremyan posed the general directed question. Kuang and Wang restate it and prove the bound for canonically coloured Cayley digraphs over finite groups for sufficiently large degree in Theorem 1.4 and Corollary 1.5.",
-        "revision": "9b3cd398c0f93fbf0eaf5f99c304f38b57afd91a",
-        "sha256": "12b53cd84920e00b0407bee87baa1e97db5b597c898a8105b2b0c19e3123a344"
+        "prior_credit": "Matija Bucić, Bryan Frederickson, Alp Müyesser, Alexey Pokrovskiy and Liana Yepremyan posed the general directed question. Peiru Kuang and Yan Wang restate it and obtain the required length in canonically coloured Cayley digraphs of sufficiently large degree. The Trureturing Blueprint records a full proof for the frozen degree-five statement as theorem one point five.",
+        "revision": "6abb5d41ddf8783998de3e590780288e51e77394",
+        "sha256": "8469e24164959b4fe33f02800ec951a4ced29cff9c9115e311938520c16f01fd"
       },
       "state": "preparing",
       "target_digest": "fce0ad304f2ee66a44feea5cb249bd1bfec594b49d38304243c65a318158543e"
