@@ -1,46 +1,50 @@
-# The degree-five case of Bucić et al.’s directed rainbow path problem
+# Bucić et al.’s directed rainbow path problem
 
 ## Original statement
 
-Does every nonempty finite simple loopless digraph with in-degree and out-degree five at each vertex, properly edge-coloured with five colours, contain a directed rainbow path of length four?
+Let $d$ be a positive integer and let $G$ be a nonempty finite $d$-regular digraph properly edge-coloured with $d$ colours. Must $G$ contain a directed rainbow path with $d-1$ edges?
 
 ## Source or original work
 
-Kuang and Wang credit Matija Bucić, Bryan Frederickson, Alp Müyesser, Alexey Pokrovskiy and Liana Yepremyan with the general directed rainbow path question in Towards Graham’s rearrangement conjecture via rainbow paths. The Trureturing dossier locates the original question at problem one point six of the second arXiv version. Kuang and Wang restate the general question in Graham’s rearrangement conjecture in finite groups, printed page two, section one point one, problem one point three. This statement is its degree-five case.
+Matija Bucić, Bryce Frederickson, Alp Müyesser, Alexey Pokrovskiy and Liana Yepremyan posed Problem 1.6 on printed page 4 of Towards Graham’s rearrangement conjecture via rainbow paths, arXiv:2503.01825v2. The colouring convention is on page 1, the length convention is in footnote 2 on page 2, and the digraph convention is in Section 2 on page 5. Peiru Kuang and Yan Wang restate the problem as Problem 1.3 on printed page 2 of arXiv:2612.02209v1.
 
 ## Definitions and assumptions
 
-The vertex set is finite and nonempty. An arc is an ordered pair of distinct vertices. Each ordered pair occurs at most once, and opposite arcs may coexist. At each vertex, the five incoming arcs have pairwise distinct colours, as do the five outgoing arcs. A directed rainbow path of length four consists of five distinct vertices $v_0,v_1,v_2,v_3,v_4$ with arcs $v_i \to v_{i+1}$ for $0 \le i < 4$, whose colours are pairwise distinct.
+The digraph is loopless, with at most one arc for each ordered pair of distinct vertices. Opposite arcs may coexist. Every vertex has exactly $d$ incoming arcs and $d$ outgoing arcs. The arc colours are pairwise distinct among the arcs entering each vertex and among the arcs leaving each vertex. A directed rainbow path with $d-1$ edges consists of $d$ distinct vertices linked in order by directed arcs whose colours are pairwise distinct.
 
 ## Source attribution
 
-Authors: Matija Bucić, Bryan Frederickson, Alp Müyesser, Alexey Pokrovskiy, Liana Yepremyan
+Authors: Matija Bucić, Bryce Frederickson, Alp Müyesser, Alexey Pokrovskiy, Liana Yepremyan
 
-Location: General directed rainbow path question by Bucić and coauthors. The Trureturing dossier locates the original at problem one point six and the directed graph conventions in section two of the second arXiv version. Kuang and Wang restate the general question in their first arXiv version, on printed page two, section one point one, problem one point three. This target takes the degree-five case.
+Location: arXiv:2503.01825v2, §1, printed p. 4, Problem 1.6. See p. 1 for proper colouring and rainbow, p. 2 footnote 2 for length, and p. 5 §2 for the digraph convention.
 
-Matija Bucić, Bryan Frederickson, Alp Müyesser, Alexey Pokrovskiy and Liana Yepremyan posed the general directed question. Peiru Kuang and Yan Wang restate it and obtain the required length in canonically coloured Cayley digraphs of sufficiently large degree. The Trureturing Blueprint records a full proof for the frozen degree-five statement as theorem one point five.
+Bucić and coauthors posed the general directed question. Kuang and Wang restate it. The degree-five theorem in Trureturing gives partial coverage of the general question.
 
-Previous manuscript commit: `9b3cd398c0f93fbf0eaf5f99c304f38b57afd91a`
+Previous manuscript commit: `6abb5d41ddf8783998de3e590780288e51e77394`
 
 ## 中文题名
 
-Bucić 等人的有向彩虹路径问题的度数五情形
+Bucić 等人的有向彩虹路径问题
 
 ## 中文题面
 
-设一个非空、有限且无自环的简单有向图，每个顶点的入度和出度均为五，且其弧用五种颜色恰当染色。这个图是否必含一条长度为四的有向彩虹路径？
+设 $d$ 为正整数，$G$ 为非空有限的 $d$-正则有向图，其弧用 $d$ 种颜色恰当染色。$G$ 是否必含一条有 $d-1$ 条弧的有向彩虹路径？
+
+## 中文假设
+
+图无自环。两个不同顶点的每个有序对至多对应一条弧，允许反向弧共存。每个顶点恰有 $d$ 条入弧和 $d$ 条出弧。在同一顶点，入弧颜色两两不同，出弧颜色也两两不同。一条有 $d-1$ 条弧的有向彩虹路径依次经过 $d$ 个互异顶点，连接相邻顶点的弧沿路径方向，且这些弧的颜色两两不同。
 
 ## 中文来源说明
 
-Kuang 与 Wang 将一般度数的有向彩虹路径问题归于 Matija Bucić、Bryan Frederickson、Alp Müyesser、Alexey Pokrovskiy 和 Liana Yepremyan，所引原论文为《Towards Graham’s rearrangement conjecture via rainbow paths》。Trureturing 档案将原问定位在该预印本第二版的问题一点六。Kuang 与 Wang 在《Graham’s rearrangement conjecture in finite groups》的印刷第二页、第一节第一小节、问题一点三重述一般问题。本题取其中度数五的情形。
+Matija Bucić、Bryce Frederickson、Alp Müyesser、Alexey Pokrovskiy 和 Liana Yepremyan 在《Towards Graham’s rearrangement conjecture via rainbow paths》预印本第二版（arXiv:2503.01825v2）印刷第 4 页提出问题 1.6。染色约定见第 1 页，路径长度约定见第 2 页脚注 2，有向图约定见第 5 页第 2 节。Peiru Kuang 与 Yan Wang 在 arXiv:2612.02209v1 印刷第 2 页的问题 1.3 重述该题。
 
 ## Mathematical value
 
-The degree-five result guarantees a four-arc rainbow path in every digraph satisfying the hypotheses, with no upper bound on the finite number of vertices. In the canonically coloured Cayley digraph of a set of five nonidentity elements in a finite group, place the unused element before the four successive path colours. This gives an ordering with pairwise distinct nonempty partial products.
+A positive answer would guarantee a path with one fewer edge than the regular degree in every properly coloured regular digraph covered by the question. Applied to canonically coloured Cayley digraphs, it gives rearrangements with pairwise distinct nonempty partial products for sets of nonidentity elements in finite groups.
 
 ## 中文价值说明
 
-度数五的结果保证每个满足题设的有向图都含有一条由四条弧组成的彩虹路径，有限图的顶点数没有上限。取有限群中五个非单位元组成的集合，考虑它的典范染色凯莱有向图。将路径上未使用的群元置于首位，再依路径顺序排列其余四个群元，即得到非空前缀积两两不同的排列。
+若原问成立，题设中每个恰当染色的正则有向图都含有一条比正则度数少一条弧的彩虹路径。应用于典范染色的凯莱有向图，则有限群中由非单位元组成的集合可排列成非空前缀积两两不同的序列。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
